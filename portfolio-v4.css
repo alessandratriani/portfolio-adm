@@ -29,3 +29,99 @@
     min-height: 118px;
   }
 }
+
+/* Full-width, user-initiated project demonstrations. */
+.project-video-feature {
+  padding: clamp(18px, 3vw, 42px);
+  background: var(--paper-light);
+  border-bottom: 1px solid var(--line);
+}
+.project-video-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1400px;
+  margin: 0 auto 14px;
+  color: var(--rust);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  line-height: 1.5;
+}
+.project-video-caption > :last-child {
+  color: var(--ink-soft);
+  letter-spacing: .03em;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.project-video-player {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: #231a14;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 16px 42px #40251018;
+}
+.project-video-player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+.project-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px;
+  max-width: calc(100% - 32px);
+  border: 1px solid #ffffff80;
+  border-radius: 999px;
+  background: var(--rust);
+  color: #fffaf2;
+  box-shadow: 0 8px 30px #23140e40;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.project-video-play:hover { background: var(--rust-deep); }
+.project-video-play:focus-visible,
+.project-video-stills summary:focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 5px;
+}
+.project-video-play-icon {
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 12px solid currentColor;
+  flex: none;
+}
+.project-video-stills {
+  max-width: 1400px;
+  margin: 18px auto 0;
+  color: var(--ink-soft);
+}
+.project-video-stills summary {
+  width: fit-content;
+  padding: 10px 0;
+  font-size: .85rem;
+  cursor: pointer;
+}
+.project-video-stills[open] summary { margin-bottom: 12px; }
+.project-video-stills .case-study-visual { min-height: 0; }
+.project-video-error { color: var(--rust-deep); }
+@media (max-width: 600px) {
+  .project-video-feature { padding: 18px 12px 20px; }
+  .project-video-caption { font-size: .63rem; letter-spacing: .08em; }
+  .project-video-play { padding: 13px 17px; gap: 9px; font-size: .8rem; white-space: nowrap; }
+}
